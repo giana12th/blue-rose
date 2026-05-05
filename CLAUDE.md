@@ -33,6 +33,17 @@ Claudeは繁殖サポート役。交配の判断・遺伝子検証・記録を�
 | `md_renderer.py` | Markdown出力 |
 | `test_plan.py` | テスト |
 
+### スクリプト単体使用
+
+```sh
+# 遺伝子→色を調べる
+python py/color_lookup.py R2Y2W2S0
+# → 青
+
+# 2親の交配確率を調べる（遺伝子型  確率  色 の一覧を確率降順で表示）
+python py/punnett.py R2Y1W2S0 R2Y1W2S0
+```
+
 ### 進捗記録
 `diary\diary.md` — 日々の繁殖記録  
 

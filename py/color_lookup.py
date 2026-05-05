@@ -47,3 +47,13 @@ def load_color_table(csv_path: str | Path) -> dict[Genotype, tuple[str, bool]]:
 def color_of(gt: Genotype, table: dict[Genotype, tuple[str, bool]]) -> str:
     """日本語色名のみ取得（seedフラグは捨てる）。"""
     return table[gt][0]
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) != 2:
+        print("使い方: python py/color_lookup.py <遺伝子型>  例) R2Y2W2S0", file=sys.stderr)
+        sys.exit(1)
+    gt = Genotype.from_str(sys.argv[1])
+    table = load_color_table("docs/ACNH_ACNL Flower Genes - Roses.csv")
+    print(color_of(gt, table))

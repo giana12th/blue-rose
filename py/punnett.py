@@ -48,3 +48,18 @@ def cross(a: Genotype, b: Genotype) -> dict[Genotype, Fraction]:
                     g = Genotype(r, yv, wv, sv)
                     result[g] = pr * py * pw * ps
     return result
+
+
+if __name__ == "__main__":
+    import sys
+    from color_lookup import load_color_table, color_of
+    if len(sys.argv) != 3:
+        print("使い方: python py/punnett.py <親A> <親B>  例) R2Y1W2S0 R2Y1W2S0", file=sys.stderr)
+        sys.exit(1)
+    a = Genotype.from_str(sys.argv[1])
+    b = Genotype.from_str(sys.argv[2])
+    table = load_color_table("docs/ACNH_ACNL Flower Genes - Roses.csv")
+    results = cross(a, b)
+    for gt, prob in sorted(results.items(), key=lambda x: -x[1]):
+        color = color_of(gt, table)
+        print(f"{gt}  {prob}  {color}")
